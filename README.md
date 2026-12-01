@@ -305,11 +305,10 @@ you invoke by name.
   that add nothing and moves each concept into the module that owns it. Then
   it cuts every interface down to one obvious way to call it.
 - **[deeper-not-bigger](./plugins/power-prompts/skills/deeper-not-bigger/SKILL.md)**
-  (skill) - Rewrites a prompt to ask for a deeper version of the task, not a
-  bigger one.
-  It first names what a top professional would add, the raw material they would
-  start from, their methods and tools, and what outside check would show the
-  result is right.
+  (skill) - Rewrites a prompt to ask for more depth at the same scope.
+  First it asks what a top expert would add and which raw material they would
+  start from. Then it names their methods and tools, and an outside check that
+  would show the result is right.
 
 <!-- vale ai-tells.FillerIntensifier = YES -->
 

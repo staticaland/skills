@@ -4,6 +4,8 @@ description: Design one test that breaks a design on its first day.
 disable-model-invocation: true
 ---
 
+# Day one test
+
 <!-- vale ai-tells.FillerIntensifier = NO -->
 <!-- The prompt is quoted verbatim; "single" is the constraint it sets. -->
 

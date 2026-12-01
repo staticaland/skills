@@ -4,6 +4,8 @@ description: Make each module deep, with a small interface over substantial beha
 disable-model-invocation: true
 ---
 
+# Deep modules
+
 <!-- vale Skills.WeaselWords = NO -->
 <!-- vale ai-tells.VerbTricolon = NO -->
 <!-- The prompt is quoted verbatim. -->
