@@ -177,6 +177,13 @@
       "category": "other"
     },
     {
+      "name": "socratic-tutor",
+      "source": "./plugins/socratic-tutor",
+      "description": "Tutor the user to mastery of a topic by asking one question at a time, tracking each part of the topic on a 0-5 skill map from a first diagnostic to a final assessment",
+      "version": "0.1.0",
+      "category": "other"
+    },
+    {
       "name": "nerd-consensus",
       "source": "./plugins/nerd-consensus",
       "description": "Find what enthusiast communities agree on, argue about, and warn against for a product, tool, or product category",
