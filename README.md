@@ -398,6 +398,18 @@ Matuschak's prompt-writing principles.
   (skill) - Creates concise Anki flashcards from text, documents, or
   images for spaced repetition learning.
 
+#### [socratic-tutor](./plugins/socratic-tutor/README.md)
+
+Tutor the user to mastery of a topic by asking one question at a time, tracking
+each part of the topic on a 0-5 skill map from a first diagnostic to a final
+assessment.
+
+- **[socratic-tutor](./plugins/socratic-tutor/skills/socratic-tutor/SKILL.md)**
+  (skill) - Asks one question at a time instead of lecturing, and raises a
+  level on the skill map only after the user recalls the idea unprompted. It
+  starts only when the user asks for tutoring or a quiz, not for a one-off
+  question.
+
 #### [nerd-consensus](./plugins/nerd-consensus/README.md)
 
 Find what enthusiast communities agree on, argue about, and warn against for a
