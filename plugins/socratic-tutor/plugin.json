@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "socratic-tutor",
+  "version": "0.1.0",
+  "author": {
+    "name": "staticaland"
+  },
+  "description": "Tutor the user to mastery of a topic by asking one question at a time, tracking each part of the topic on a 0-5 skill map from a first diagnostic to a final assessment"
+}

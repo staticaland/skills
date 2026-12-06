@@ -30,6 +30,7 @@ exclude = [
   "plugins/defuddle/skills/defuddle",
   "plugins/herdr/skills/herdr",
   "plugins/skill-authoring/skills/skill-diet",
+  "plugins/socratic-tutor/skills/socratic-tutor",
   # Per-plugin changelogs that release-please generates - bot output, not
   # hand-written prose.
   "plugins/*/CHANGELOG.md",

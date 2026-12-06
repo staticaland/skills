@@ -122,4 +122,10 @@ directories:
       - v0.1.0-1-g5f41df1
     path: .
   path: plugins/skill-authoring/skills/skill-diet
+- contents:
+  - git:
+      commitTitle: Update CONTRIBUTING.md
+      sha: 45a7e47ad18b692e0df94df5619bc38b482f3d51
+    path: .
+  path: plugins/socratic-tutor/skills/socratic-tutor
 kind: LockConfig
