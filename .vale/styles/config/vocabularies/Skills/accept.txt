@@ -12,6 +12,9 @@ anki-flashcards
 Cloze
 Goodhart
 Matuschak
+Ousterhout
+Wyrmfalls
+Rieseberg
 Staticaland
 frontmatter
 formatters
