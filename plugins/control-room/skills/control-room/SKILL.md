@@ -11,12 +11,15 @@ starts the work on its own branch with a fresh agent, so this session's branch a
 
 ```sh
 block=$(rex block ls -s 'Control room' -q --short=false)
-rex send -b "$block" 'Side task from <REX_BLOCK> in <repo path>: <the task>'
-rex send-key -b "$block" enter
+rex send -s "$block" -b "$block" 'Side task from <REX_BLOCK> in <repo path>: <the task>'
+rex send-key -s "$block" -b "$block" enter
 ```
 
+Rex looks for a block in the caller's own session unless `-s` names another one. A full block ID also names the
+session that holds it, so pass it as both.
+
 - `<REX_BLOCK>` is this session's block ID from the environment. The control room reads this thread for context
-  with `rex capture -b <REX_BLOCK>`.
+  with `rex capture -s <REX_BLOCK> -b <REX_BLOCK>`.
 - `<repo path>` is the checkout the side task belongs in, usually this one.
 - `<the task>` says what to change, in one to three sentences on one line. Add what a reader skimming this thread
   would miss, such as "open a PR" when the user asked for one.
