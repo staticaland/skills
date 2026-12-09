@@ -23,5 +23,7 @@
   "plugins/vale": "0.1.0",
   "plugins/polish-ui": "0.1.0",
   "plugins/conventional-comments": "0.1.0",
-  "plugins/slack": "0.1.0"
+  "plugins/slack": "0.1.0",
+  "plugins/power-prompts": "0.1.0",
+  "plugins/control-room": "0.1.0"
 }
