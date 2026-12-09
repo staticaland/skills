@@ -1,0 +1,26 @@
+---
+name: control-room
+description: Hand a side task found in the current thread to the Rex control room in one message that points back to this thread. Use when the user asks to send, hand off, or spin off work to the control room, while this session keeps its own task.
+---
+
+# Hand a side task to the control room
+
+A **side task** is work this thread found but does not own: a slow CI job spotted while reviewing a PR, a bug next
+to the one being fixed. The control room is the Rex session labelled `Control room`. Send it one line and it
+starts the work on its own branch with a fresh agent, so this session's branch and focus stay untouched.
+
+```sh
+block=$(rex block ls -s 'Control room' -q --short=false)
+rex send -b "$block" 'Side task from <REX_BLOCK> in <repo path>: <the task>'
+rex send-key -b "$block" enter
+```
+
+- `<REX_BLOCK>` is this session's block ID from the environment. The control room reads this thread for context
+  with `rex capture -b <REX_BLOCK>`.
+- `<repo path>` is the checkout the side task belongs in, usually this one.
+- `<the task>` says what to change, in one to three sentences on one line. Add what a reader skimming this thread
+  would miss, such as "open a PR" when the user asked for one.
+
+If the lookup prints anything but one block ID, or a command fails, show the user the message and say the control
+room did not get it. Otherwise tell the user in one line that the side task went to the control room, then go back
+to this session's own task.
