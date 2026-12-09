@@ -415,6 +415,16 @@ worktree, with a brief that gives it the thread's context.
   the current thread, creates a Herdr worktree for it, and starts a new agent of
   the same kind there with the brief.
 
+#### [control-room](./plugins/control-room/README.md)
+
+Hand a side task found in an agent's thread to the Rex control room in one
+message that points back to the thread.
+
+- **[control-room](./plugins/control-room/skills/control-room/SKILL.md)**
+  (skill) - Sends the control room one line with the task, the target repo, and
+  the ID of the block that asked, so the control room can read the thread for
+  context and start the work.
+
 #### [herdr](./plugins/herdr/README.md)
 
 Control Herdr, a terminal multiplexer for coding agents, to inspect and drive
