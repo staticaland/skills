@@ -90,6 +90,15 @@ class UnreadableBodyFile(HookTest):
         reason = self.run_hook(command)
         self.assertIn("does not exist or cannot be read", reason)
 
+    def test_allows_file_a_script_in_the_command_writes(self):
+        command = (
+            f"S=/tmp/x; python3 - \"$S/body.md\" <<'EOF'\n"
+            f"open(sys.argv[1], 'w').write('Text\\n\\n{NOTICE}\\n')\n"
+            "EOF\n"
+            'gh pr edit 1 --body-file "$S/body.md"'
+        )
+        self.assertIsNone(self.run_hook(command))
+
     def test_denies_directory(self):
         (self.cwd / "dir").mkdir()
         reason = self.run_hook("gh issue edit 1 --body-file dir")
