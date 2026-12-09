@@ -456,6 +456,15 @@ product, tool, or product category.
   that obsess over a product or category, and reports the consensus, the
   contested points, and the known flaws, with sources.
 
+#### [yes-no](./plugins/yes-no/README.md)
+
+Walk through a decision as small yes/no questions, one at a time, and act on
+each yes.
+
+- **[yes-no](./plugins/yes-no/skills/yes-no/SKILL.md)** (skill) - Splits the
+  actions and choices on the table into short yes/no questions and asks them one
+  at a time, doing each yes as it comes or once the questions run out.
+
 ## Repo layout
 
 - Each directory under `plugins/` is one marketplace entry.
