@@ -10,8 +10,11 @@ a presence check on the command text.
 
 A `--body-file` path is expanded like a shell would. When a heredoc in the
 same command writes that path, the hook judges the heredoc, since the file is
-not written until after the hook runs. A body file that cannot be read is
-denied with its own message, never with a request to append the notice.
+not written until after the hook runs. A body file that cannot be read
+passes when the command holds NOTICE outside a heredoc that writes another
+file, since an earlier step in it may write the file, such as a script or a
+path in a variable the command sets. Otherwise it is denied with its own
+message, never with a request to append the notice.
 
 `pr.py submit` in the create-pr skill imports `wrap` from this module, so the
 skill and the hook agree on one notice.
@@ -149,6 +152,22 @@ def heredoc_writing(value, command, cwd):
     return text
 
 
+def notice_in_unknown_writer(command):
+    """Whether NOTICE is in command outside heredocs redirected to a file.
+
+    A heredoc the hook sees write some other file says nothing about the body
+    file. Anything else, such as a script fed on stdin, might write it.
+    """
+
+    def drop_redirected(match):
+        start = command.rfind("\n", 0, match.start()) + 1
+        if redirect_target(command[start : match.end("after")]) is None:
+            return match.group(0)
+        return ""
+
+    return NOTICE in HEREDOC.sub(drop_redirected, command)
+
+
 def stdin_ends_with_notice(command):
     """Judge the heredoc a `--body-file -` reads; fall back to presence."""
     match = HEREDOC.search(command)
@@ -215,6 +234,10 @@ def main():
         try:
             ok = ends_with_notice(body_path(value, hook_input.get("cwd")).read_text())
         except OSError:
+            # An earlier step in the command may write the file - a script, or
+            # a path in a variable set in the command. Fall back to presence.
+            if notice_in_unknown_writer(command):
+                return
             # Not "add the notice": appending to a file that does not exist yet
             # leaves a body that holds nothing but the notice.
             deny(
