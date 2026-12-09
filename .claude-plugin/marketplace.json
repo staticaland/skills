@@ -196,6 +196,13 @@
       "description": "Find what enthusiast communities agree on, argue about, and warn against for a product, tool, or product category",
       "version": "1.0.0",
       "category": "other"
+    },
+    {
+      "name": "yes-no",
+      "source": "./plugins/yes-no",
+      "description": "Walk through a decision as small yes/no questions, one at a time, and act on each yes",
+      "version": "0.1.0",
+      "category": "other"
     }
   ]
 }
