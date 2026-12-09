@@ -9,10 +9,12 @@ A **side task** is work this thread found but does not own: a slow CI job spotte
 to the one being fixed. The control room is the Rex session labelled `Control room`. Send it one line and it
 starts the work on its own branch with a fresh agent, so this session's branch and focus stay untouched.
 
+Run it as one tool call, so the hand-off costs this session one short turn:
+
 ```sh
-block=$(rex block ls -s 'Control room' -q --short=false)
-rex send -s "$block" -b "$block" 'Side task from <REX_BLOCK> in <repo path>: <the task>'
-rex send-key -s "$block" -b "$block" enter
+block=$(rex block ls -s 'Control room' -q --short=false) &&
+  rex send -s "$block" -b "$block" 'Side task from <REX_BLOCK> in <repo path>: <the task>' &&
+  rex send-key -s "$block" -b "$block" enter
 ```
 
 Rex looks for a block in the caller's own session unless `-s` names another one. A full block ID also names the
