@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.1](https://github.com/staticaland/skills/compare/pull-requests-v0.10.0...pull-requests-v0.10.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **pull-requests:** allow a body file a script in the same command writes ([#282](https://github.com/staticaland/skills/issues/282)) ([149fc94](https://github.com/staticaland/skills/commit/149fc9419edd7f11b19a9c3240dd6f396adeeb87))
+
 ## [0.10.0](https://github.com/staticaland/skills/compare/pull-requests-v0.9.0...pull-requests-v0.10.0) (2026-11-20)
 
 
