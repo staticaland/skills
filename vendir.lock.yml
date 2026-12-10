@@ -122,4 +122,10 @@ directories:
       - v0.1.0-1-g5f41df1
     path: .
   path: plugins/skill-authoring/skills/skill-diet
+- contents:
+  - git:
+      commitTitle: 'Merge pull request #1500 from cursor/add-podtyper-plugin...'
+      sha: 8b41f6814e682e6c9614ab8537724a0dc72bdc3a
+    path: .
+  path: plugins/in-your-own-words/skills/in-your-own-words
 kind: LockConfig
