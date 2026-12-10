@@ -211,3 +211,15 @@ directories:
           - scripts/**/*
         ignorePaths:
           - UPSTREAM.md
+  - path: plugins/in-your-own-words/skills/in-your-own-words
+    contents:
+      - path: .
+        git:
+          url: https://github.com/cursor/plugins
+          ref: 8b41f6814e682e6c9614ab8537724a0dc72bdc3a
+        includePaths:
+          - pstack/skills/in-your-own-words/**/*
+        ignorePaths:
+          - LICENSE
+          - UPSTREAM.md
+        newRootPath: pstack/skills/in-your-own-words

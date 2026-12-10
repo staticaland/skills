@@ -435,6 +435,16 @@ its panes, tabs, workspaces, and the agents running in them.
   the `herdr` CLI. It reads neighboring panes and waits on the commands and
   agents it starts. It acts only when the user names Herdr.
 
+#### [in-your-own-words](./plugins/in-your-own-words/README.md)
+
+Restate in your own words what the agent thinks the user's goals are and what
+problem they are solving, before it starts work.
+
+- **[in-your-own-words](./plugins/in-your-own-words/skills/in-your-own-words/SKILL.md)**
+  (skill) - Has the agent restate the user's goals and the problem behind them,
+  so a misunderstanding shows up before any work is done. It runs only when you
+  invoke `/in-your-own-words`.
+
 ### `other`
 
 #### [flashcards](./plugins/flashcards/README.md)

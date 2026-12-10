@@ -184,6 +184,13 @@
       "category": "ai"
     },
     {
+      "name": "in-your-own-words",
+      "source": "./plugins/in-your-own-words",
+      "description": "Restate in your own words what the agent thinks the user's goals are and what problem they are solving, before it starts work",
+      "version": "0.1.0",
+      "category": "ai"
+    },
+    {
       "name": "flashcards",
       "source": "./plugins/flashcards",
       "description": "Turn text, notes, code, or images into Anki flashcards built on Andy Matuschak's prompt-writing principles",
