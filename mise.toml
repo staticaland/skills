@@ -22,3 +22,11 @@ minimum_release_age = "7d"
 "npm:prettier" = "3.10.1"
 node = "26.13.1"
 prek = "0.5.10"
+
+[tasks.build-site]
+description = "Generate the skills directory in _site/"
+dir = "site"
+run = """
+npm ci --ignore-scripts --no-audit --no-fund
+npm run build
+"""

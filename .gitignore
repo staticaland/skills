@@ -8,3 +8,4 @@ plugins/*/evals/results/
 
 # Generated GitHub Pages site.
 /_site/
+/site/node_modules/

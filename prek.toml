@@ -124,10 +124,10 @@ mise install --locked
   {
     id = "build-site",
     name = "build skills directory",
-    entry = "ruby scripts/build-site.rb",
+    entry = "mise run build-site",
     language = "system",
     pass_filenames = false,
-    files = '^(site/|scripts/build-site\.rb|plugins/|\.claude-plugin/)'
+    files = '^(site/|mise\.toml$|plugins/|\.claude-plugin/)'
   },
   {
     id = "actionlint",
