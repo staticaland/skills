@@ -9,6 +9,11 @@
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+    <symbol id="writing" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4-13 13-5 1zM14 6l4 4"/></symbol>
+    <symbol id="dev" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="ai" viewBox="0 0 24 24"><path d="M10 4Q10 13 2 13q8 0 8 9 0-9 8-9-8 0-8-9ZM18 2v6m-3-3h6"/></symbol>
+    <symbol id="other" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
@@ -27,7 +32,7 @@
     <section class="hero">
       <div>
         <h1>Agent Skills</h1>
-        <p><%= skills.size %> skills across <%= plugins.size %> plugins for coding agents.</p>
+        <p>Browse <b><%= skills.size %> skills</b> across <b><%= plugins.size %> plugins</b> for coding agents.</p>
       </div>
       <% unless examples.empty? %>
         <div class="examples">
@@ -51,7 +56,7 @@
     <div class="tools">
       <label class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-        <input type="search" aria-label="Search skills and plugins" placeholder="Search skills and plugins…">
+        <input type="search" aria-label="Search skills and plugins" placeholder="Search skills or plugins…">
         <kbd>/</kbd>
       </label>
       <label class="plugins"><%= icon["box"] %>
@@ -63,49 +68,61 @@
         </select>
       </label>
     </div>
-    <div class="filters">
-      <div id="categories">
-        <% {"" => "All"}.merge(categories).each do |key, label| %>
-          <button data-category="<%= key %>" aria-pressed="<%= key.empty? %>"><%= label %> <small><%= plugins.count { |p| key.empty? || p["category"] == key } %></small></button>
-        <% end %>
-      </div>
-      <button id="expand">Expand all</button>
-      <div class="views">
-        <% %w[grid list].each do |view| %>
-          <button aria-label="<%= view.capitalize %> view" aria-pressed="<%= view == "grid" %>"><%= icon[view] %></button>
-        <% end %>
-      </div>
-    </div>
-    <div id="results">
-      <% plugins.each do |plugin| %>
-        <% name = plugin["name"]; count = plugin["skills"].size %>
-        <details class="bundle" data-plugin="<%= h name %>" data-category="<%= h plugin["category"] %>">
-          <summary>
-            <strong><%= h name %></strong>
-            <span class="category"><%= h categories.fetch(plugin["category"]) %></span>
-            <span class="count"><%= count.zero? ? "Hooks only" : "#{count} skill#{'s' unless count == 1}" %></span>
-          </summary>
-          <div class="overview">
-            <p><%= h plugin["description"] %></p>
-            <footer>
-              <a href="<%= h github %>/tree/main/<%= h plugin["source"].delete_prefix("./") %>">Source <%= icon["arrow"] %></a>
-              <button class="install"><%= icon["download"] %> Install plugin</button>
-            </footer>
-          </div>
-          <div class="skills">
-            <% plugin["skills"].each do |skill| %>
-              <article data-slug="<%= h skill[:slug] %>">
-                <h2><button title="<%= h skill[:name] %>"><%= h skill[:slug] %></button></h2>
-                <p><%= h skill[:description] %></p>
-                <button class="install"><%= icon["download"] %> Install skill</button>
-                <a hidden href="<%= h github %>/blob/main/<%= h skill[:path] %>">SKILL.md <%= icon["arrow"] %></a>
-              </article>
+    <div class="directory">
+      <aside>
+        <h2>Categories</h2>
+        <div id="categories">
+          <% {"" => "All plugins"}.merge(categories).each do |key, label| %>
+            <button data-category="<%= key %>" aria-pressed="<%= key.empty? %>">
+              <%= icon[key.empty? ? "grid" : key] %> <%= label %>
+              <small><%= plugins.count { |p| key.empty? || p["category"] == key } %></small>
+            </button>
+          <% end %>
+        </div>
+      </aside>
+      <section aria-labelledby="results-title">
+        <div class="filters">
+          <h2 id="results-title" aria-live="polite">Plugins <span><%= plugins.size %></span></h2>
+          <div class="views" hidden>
+            <% %w[list grid].each do |view| %>
+              <button aria-label="Show skills in a <%= view %>" title="Skill <%= view %>" aria-pressed="<%= view == "list" %>"><%= icon[view] %></button>
             <% end %>
           </div>
-        </details>
-      <% end %>
+          <button id="expand" aria-controls="results">Expand all</button>
+        </div>
+        <div id="results" class="list">
+          <% plugins.each do |plugin| %>
+            <% name = plugin["name"]; count = plugin["skills"].size %>
+            <details class="bundle" data-plugin="<%= h name %>" data-category="<%= h plugin["category"] %>">
+              <summary>
+                <span class="name">
+                  <strong><%= h name %></strong>
+                  <span class="count"><%= count.zero? ? "Hooks only" : "#{count} skill#{'s' unless count == 1}" %></span>
+                </span>
+                <span class="description"><%= h plugin["description"] %></span>
+                <%= icon["chevron"] %>
+              </summary>
+              <footer>
+                <button class="install"><%= icon["download"] %> Install plugin</button>
+                <a href="<%= h github %>/tree/main/<%= h plugin["source"].delete_prefix("./") %>">Source <%= icon["arrow"] %></a>
+                <span><%= h categories.fetch(plugin["category"]) %></span>
+              </footer>
+              <div class="skills">
+                <% plugin["skills"].each do |skill| %>
+                  <article data-slug="<%= h skill[:slug] %>">
+                    <h2><button title="<%= h skill[:name] %>"><%= h skill[:slug] %></button></h2>
+                    <p><%= h skill[:description] %></p>
+                    <button class="install"><%= icon["download"] %> Install skill</button>
+                    <a hidden href="<%= h github %>/blob/main/<%= h skill[:path] %>">SKILL.md <%= icon["arrow"] %></a>
+                  </article>
+                <% end %>
+              </div>
+            </details>
+          <% end %>
+        </div>
+        <p id="empty" hidden>No matches. <button>Clear filters</button></p>
+      </section>
     </div>
-    <p id="empty" hidden>No matches. <button>Clear filters</button></p>
   </main>
   <dialog aria-labelledby="title">
     <form method="dialog"><button aria-label="Close">×</button></form>

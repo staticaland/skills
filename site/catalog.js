@@ -11,6 +11,11 @@ let savedOpen;
 
 function updateExpand() {
   const visible = bundles.filter((bundle) => !bundle.hidden);
+  find(".views").hidden = !visible.some(
+    (bundle) =>
+      bundle.open &&
+      bundle.querySelectorAll("article:not([hidden])").length > 1,
+  );
   expand.disabled = !visible.length;
   expand.textContent =
     visible.length && visible.every((bundle) => bundle.open)
@@ -48,7 +53,7 @@ function filter() {
     }
     const skillMatch = skills.some((skill) => !skill.hidden);
     const descriptionMatch = bundle
-      .querySelector("p")
+      .querySelector(".description")
       .textContent.toLowerCase()
       .includes(query);
     if (!skillMatch && descriptionMatch) {
@@ -66,7 +71,9 @@ function filter() {
   for (const button of categories) {
     button.setAttribute("aria-pressed", button.dataset.category === category);
   }
-  find("#empty").hidden = bundles.some((bundle) => !bundle.hidden);
+  const total = bundles.filter((bundle) => !bundle.hidden).length;
+  find("#results-title span").textContent = total;
+  find("#empty").hidden = total > 0;
   updateExpand();
 }
 
@@ -100,7 +107,7 @@ for (const button of document.querySelectorAll(".views button")) {
     }
     find("#results").classList.toggle(
       "list",
-      button === button.parentElement.lastElementChild,
+      button === button.parentElement.firstElementChild,
     );
   };
 }
@@ -112,7 +119,7 @@ function install(item) {
     ? skill?.title || item.dataset.plugin
     : "How to install";
   find("#description").textContent = item
-    ? item.querySelector("p").textContent
+    ? item.querySelector(skill ? "p" : ".description").textContent
     : "Choose Install on any skill for its commands. Here’s an example using " +
       example.textContent +
       ".";
