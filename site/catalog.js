@@ -103,6 +103,21 @@ function install(item) {
   dialog.showModal();
   dialog.scrollTop = 0;
 }
+const examples = [...document.querySelectorAll("[data-example]")];
+for (const example of examples) {
+  example.onclick = () =>
+    install(
+      [...cards].find((card) => card.dataset.slug === example.dataset.example),
+    );
+}
+if (find("#next")) {
+  find("#next").onclick = () => {
+    const index = examples.findIndex((example) => !example.hidden);
+    examples[index].hidden = true;
+    examples[(index + 1) % examples.length].hidden = false;
+  };
+}
+
 find("#guide").onclick = () => install();
 for (const item of [...cards, ...bundles]) {
   item.querySelector(".install").onclick = () => install(item);

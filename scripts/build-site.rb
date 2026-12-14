@@ -32,6 +32,15 @@ skills = plugins.flat_map do |plugin|
   end
 end.sort_by { |skill| skill[:slug] }
 
+# Only show an example while its skill is in the marketplace.
+examples = {
+  "writing-revision" => "Make this draft easier to skim.",
+  "grill-me" => "Find the gaps in my plan.",
+  "polish-ui" => "Review the spacing on this page.",
+  "create-pr" => "Open a pull request for my changes.",
+  "anki-flashcards" => "Turn my notes into flashcards."
+}.select { |slug, _| skills.any? { |skill| skill[:slug] == slug } }
+
 FileUtils.mkdir_p("_site")
 FileUtils.cp(Dir["site/*.{css,js,svg}"], "_site")
 File.write("_site/index.html", ERB.new(File.read("site/index.html.erb")).result(binding))
