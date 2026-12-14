@@ -5,3 +5,7 @@ __pycache__/
 
 # Local output of `claude plugin eval`.
 plugins/*/evals/results/
+
+# Generated GitHub Pages site.
+/_site/
+/site/node_modules/

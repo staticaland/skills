@@ -1,0 +1,11 @@
+{
+  "name": "skills-directory",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
+  }
+}

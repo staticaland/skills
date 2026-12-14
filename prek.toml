@@ -51,7 +51,7 @@ mise install --locked
     name = "prettier",
     entry = "mise exec -- prettier --check",
     language = "system",
-    files = '\.(json|md|ya?ml)$'
+    files = '\.(json|md|ya?ml)$|^site/.*\.(js|css)$'
   },
   {
     id = "rumdl",
@@ -120,6 +120,14 @@ mise install --locked
     entry = "python3 scripts/check-structure.py",
     language = "system",
     pass_filenames = false
+  },
+  {
+    id = "build-site",
+    name = "build skills directory",
+    entry = "mise run build-site",
+    language = "system",
+    pass_filenames = false,
+    files = '^(site/|mise\.toml$|plugins/|\.claude-plugin/)'
   },
   {
     id = "actionlint",
