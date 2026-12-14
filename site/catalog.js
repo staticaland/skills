@@ -3,55 +3,83 @@ const search = find("input");
 const plugins = find("select");
 const categories = document.querySelectorAll("#categories button");
 const cards = document.querySelectorAll("article");
-const bundles = document.querySelectorAll(".bundle");
+const bundles = [...document.querySelectorAll(".bundle")];
 const dialog = find("dialog");
-// Hook-only plugins have no cards. List them below the skills.
-for (const bundle of bundles) {
-  if (bundle.dataset.count === "0") find("#empty").before(bundle);
-}
+const expand = find("#expand");
 let category = "";
+let savedOpen;
+
+function updateExpand() {
+  const visible = bundles.filter((bundle) => !bundle.hidden);
+  expand.disabled = !visible.length;
+  expand.textContent =
+    visible.length && visible.every((bundle) => bundle.open)
+      ? "Collapse all"
+      : "Expand all";
+}
+expand.onclick = () => {
+  const visible = bundles.filter((bundle) => !bundle.hidden);
+  const open = visible.some((bundle) => !bundle.open);
+  for (const bundle of visible) bundle.open = open;
+  updateExpand();
+};
+for (const bundle of bundles) bundle.ontoggle = updateExpand;
 
 function filter() {
   const query = search.value.trim().toLowerCase();
-  const matches = (item) =>
-    (!category || item.dataset.category === category) &&
-    (!plugins.value || item.dataset.plugin === plugins.value) &&
-    [
-      item.dataset.plugin,
-      item.querySelector("h2").textContent,
-      item.querySelector("p").textContent,
-    ]
-      .join(" ")
-      .toLowerCase()
-      .includes(query);
-  let visible = 0;
-  for (const card of cards) {
-    card.hidden = !matches(card);
-    if (!card.hidden) visible++;
+  // Search and plugin selection temporarily reveal results.
+  const reveal = query || plugins.value;
+  if (reveal && !savedOpen) {
+    savedOpen = new Set(bundles.filter((bundle) => bundle.open));
   }
   for (const bundle of bundles) {
-    bundle.hidden = plugins.value
-      ? plugins.value !== bundle.dataset.plugin
-      : bundle.dataset.count !== "0" || !matches(bundle);
-    if (!bundle.hidden) visible++;
+    const { plugin, category: group } = bundle.dataset;
+    const wholePlugin = plugin.toLowerCase().includes(query);
+    const skills = [...bundle.querySelectorAll("article")];
+    for (const skill of skills) {
+      const text = [
+        skill.dataset.slug,
+        skill.querySelector("button").title,
+        skill.querySelector("p").textContent,
+      ]
+        .join(" ")
+        .toLowerCase();
+      skill.hidden = !wholePlugin && !text.includes(query);
+    }
+    const skillMatch = skills.some((skill) => !skill.hidden);
+    const descriptionMatch = bundle
+      .querySelector("p")
+      .textContent.toLowerCase()
+      .includes(query);
+    if (!skillMatch && descriptionMatch) {
+      for (const skill of skills) skill.hidden = false;
+    }
+    const matches = wholePlugin || skillMatch || descriptionMatch;
+    bundle.hidden =
+      !matches ||
+      (category && category !== group) ||
+      (plugins.value && plugins.value !== plugin);
+    if (reveal) bundle.open = !bundle.hidden;
+    else if (savedOpen) bundle.open = savedOpen.has(bundle);
   }
+  if (!reveal) savedOpen = null;
   for (const button of categories) {
     button.setAttribute("aria-pressed", button.dataset.category === category);
   }
-  find("#empty").hidden = visible > 0;
-}
-
-function selectPlugin(name) {
-  category = "";
-  plugins.value = name;
-  search.value = "";
-  filter();
-  find(".tools").scrollIntoView({ block: "nearest" });
+  find("#empty").hidden = bundles.some((bundle) => !bundle.hidden);
+  updateExpand();
 }
 
 search.oninput = filter;
-plugins.onchange = () => selectPlugin(plugins.value);
-find("#empty button").onclick = () => selectPlugin("");
+plugins.onchange = () => {
+  category = "";
+  search.value = "";
+  filter();
+};
+find("#empty button").onclick = () => {
+  plugins.value = "";
+  plugins.onchange();
+};
 for (const button of categories) {
   button.onclick = () => {
     category = button.dataset.category;
@@ -78,7 +106,7 @@ for (const button of document.querySelectorAll(".views button")) {
 }
 
 function install(item) {
-  const skill = item?.querySelector("h2 button");
+  const skill = item?.matches("article") && item.querySelector("h2 button");
   const example = skill || find("article h2 button");
   find("#title").textContent = item
     ? skill?.title || item.dataset.plugin
@@ -92,7 +120,7 @@ function install(item) {
   find("#single span").textContent = example.textContent;
   find("dialog > .command span").textContent = (
     item || find("article")
-  ).dataset.plugin;
+  ).closest(".bundle").dataset.plugin;
   find("#source").replaceChildren();
   if (item) {
     const link = item.querySelector("a").cloneNode(true);
@@ -125,8 +153,6 @@ for (const item of [...cards, ...bundles]) {
   item.querySelector(".install").onclick = () => install(item);
   if (item.matches("article")) {
     item.querySelector("h2 button").onclick = () => install(item);
-    item.querySelector(".tag").onclick = () =>
-      selectPlugin(item.dataset.plugin);
   }
 }
 for (const button of dialog.querySelectorAll(".command button")) {

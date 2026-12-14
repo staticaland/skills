@@ -17,20 +17,20 @@ github = "https://github.com/#{repo}"
 plugins = market.fetch("plugins").sort_by { |entry| entry.fetch("name") }
 categories = { "writing" => "Writing", "dev" => "Development", "ai" => "AI", "other" => "Other" }
 
-skills = plugins.flat_map do |plugin|
+plugins.each do |plugin|
   root = plugin.fetch("source").delete_prefix("./")
   manifest = JSON.parse(File.read("#{root}/.claude-plugin/plugin.json"))
   plugin["description"] = manifest.fetch("description")
   paths = Dir["#{root}/skills/*/SKILL.md"]
-  plugin["count"] = paths.size
-  paths.map do |path|
+  plugin["skills"] = paths.sort.map do |path|
     header = File.read(path)[/\A---\r?\n(.*?)^---\s*$/m, 1] or abort "Missing frontmatter in #{path}"
     data = YAML.safe_load(header)
     # The CLI uses the directory slug even when the display name has spaces.
     { slug: File.basename(File.dirname(path)), name: data.fetch("name"),
-      description: data.fetch("description").strip, plugin: plugin, path: path }
+      description: data.fetch("description").strip, path: path }
   end
-end.sort_by { |skill| skill[:slug] }
+end
+skills = plugins.flat_map { |plugin| plugin["skills"] }
 
 # Only show an example while its skill is in the marketplace.
 examples = {
