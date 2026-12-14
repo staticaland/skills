@@ -6,6 +6,7 @@
   display: none !important;
 }
 :root {
+  scrollbar-gutter: stable;
   --line: #deded7;
   --green: #405f4b;
   --muted: #61665e;
@@ -322,6 +323,7 @@ small {
   padding-bottom: 15px;
 }
 #results-title {
+  margin-right: auto;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -337,10 +339,9 @@ small {
   letter-spacing: 0;
   color: var(--muted);
 }
-#results-title {
-  margin-right: auto;
-}
 #expand {
+  min-width: 6em;
+  justify-content: flex-end;
   font-size: 13px;
   font-weight: 500;
   color: var(--green);
@@ -366,7 +367,6 @@ small {
 }
 .bundle {
   border-bottom: 1px solid var(--line);
-  --inset: 20px;
 }
 summary {
   display: grid;
@@ -428,30 +428,12 @@ details[open] summary svg {
 summary:hover strong {
   color: var(--green);
 }
-details[open] {
-  background: #f0f3ed;
-  box-shadow: inset 3px 0 0 #537158;
-  border: 0;
-  padding: 0 var(--inset) 20px;
-  border-radius: 0 10px 10px 0;
-  margin: 12px 0;
-}
-details[open] .description {
-  white-space: normal;
-}
-details[open] summary {
-  padding-bottom: 14px;
-}
 details[open] summary svg {
   transform: rotate(180deg);
-  align-self: start;
-}
-details[open] .count {
-  background: #dfe8db;
-  color: #324f36;
 }
 footer {
   gap: 20px;
+  padding-bottom: 20px;
 }
 footer a,
 footer span {
@@ -488,19 +470,21 @@ footer svg,
 .skills:has(article:not([hidden])) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  background: #dfe4db;
-  border: 1px solid #dfe4db;
-  border-radius: 9px;
-  overflow: hidden;
-  margin: 18px 0 0 16px;
+  column-gap: 24px;
+  border-left: 2px solid #dce3d8;
+  margin: 0 0 22px 5px;
+  padding-left: 20px;
 }
 article {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 18px 20px;
-  background: #fffefa;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+article:nth-child(1 of :not([hidden])),
+#results:not(.list) article:nth-child(2 of :not([hidden])) {
+  border-top: 0;
 }
 article:only-child {
   grid-column: 1/-1;
@@ -710,12 +694,6 @@ output,
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
   }
-  details[open] .description {
-    display: block;
-  }
-  .bundle {
-    --inset: 14px;
-  }
   footer {
     gap: 14px;
     flex-wrap: wrap;
@@ -726,12 +704,13 @@ output,
   .skills:has(article:not([hidden])) {
     grid-template-columns: 1fr;
     margin-left: 0;
+    padding-left: 14px;
   }
   article,
   .list article {
     display: flex;
     align-items: stretch;
-    padding: 15px;
+    padding: 12px 0;
     gap: 7px;
   }
   .list article .install {

@@ -11,11 +11,6 @@ let savedOpen;
 
 function updateExpand() {
   const visible = bundles.filter((bundle) => !bundle.hidden);
-  find(".views").hidden = !visible.some(
-    (bundle) =>
-      bundle.open &&
-      bundle.querySelectorAll("article:not([hidden])").length > 1,
-  );
   expand.disabled = !visible.length;
   expand.textContent =
     visible.length && visible.every((bundle) => bundle.open)
@@ -71,7 +66,11 @@ function filter() {
   for (const button of categories) {
     button.setAttribute("aria-pressed", button.dataset.category === category);
   }
-  const total = bundles.filter((bundle) => !bundle.hidden).length;
+  const visible = bundles.filter((bundle) => !bundle.hidden);
+  const total = visible.length;
+  find(".views").hidden = !visible.some(
+    (bundle) => bundle.querySelectorAll("article:not([hidden])").length > 1,
+  );
   find("#results-title span").textContent = total;
   find("#empty").hidden = total > 0;
   updateExpand();
