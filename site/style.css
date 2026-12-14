@@ -144,6 +144,7 @@ b {
   font-weight: 600;
 }
 .tools {
+  margin-top: 24px;
   gap: 12px;
   position: relative;
 }
