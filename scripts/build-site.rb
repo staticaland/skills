@@ -42,6 +42,6 @@ examples = {
 }.select { |slug, _| skills.any? { |skill| skill[:slug] == slug } }
 
 FileUtils.mkdir_p("_site")
-FileUtils.cp(Dir["site/*.{css,js,svg}"], "_site")
+FileUtils.cp(Dir["site/*.{css,js}"], "_site")
 File.write("_site/index.html", ERB.new(File.read("site/index.html.erb")).result(binding))
 puts "Built #{skills.size} skills from #{plugins.size} plugins in _site/"

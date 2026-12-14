@@ -19,26 +19,30 @@
   </svg>
   <% icon = ->(id) { %(<svg aria-hidden="true"><use href="##{id}"/></svg>) } %>
   <header><nav>
-    <a class="brand" href="./"><img src="./mark.svg" alt="">Agent Skills</a>
+    <a class="brand" href="./"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M2 3v18M7 3v18M12 3v18M17 4l6 16"/></svg> Library</a>
     <button id="guide"><%= icon["book"] %> How to install</button>
     <a href="<%= h github %>"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none" aria-hidden="true"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1 1.9 2.8 1.4 3.5 1 .1-.7.4-1.2.8-1.5-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.3-3.2-.2-.3-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a12 12 0 0 1 6 0C17.4 4.7 18.4 5 18.4 5c.7 1.6.3 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.7-2.8 5.7-5.5 6 .5.4.9 1.2.9 2.4v3c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></svg> GitHub <%= icon["arrow"] %></a>
   </nav></header>
   <main>
     <section class="hero">
-      <h1>Skill library <span lang="ja" aria-hidden="true">茶</span></h1>
-      <p><%= skills.size %> skills across <%= plugins.size %> plugins for coding agents.</p>
+      <div>
+        <h1>Agent Skills</h1>
+        <p><%= skills.size %> skills across <%= plugins.size %> plugins for coding agents.</p>
+      </div>
       <% unless examples.empty? %>
         <div class="examples">
           <div aria-live="polite">
             <% examples.each_with_index do |(slug, prompt), i| %>
               <button data-example="<%= h slug %>" <%= "hidden" unless i.zero? %>>
-                <em>“<%= h prompt %>”</em> <span aria-hidden="true">→</span> <code>/<%= h slug %></code>
+                <em>“<%= h prompt %>”</em>
+                <code>→ /<%= h slug %></code>
               </button>
             <% end %>
           </div>
           <% if examples.size > 1 %>
             <button id="next" aria-label="Next example" title="Next example">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg>
+              <span>1 / <%= examples.size %></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
             </button>
           <% end %>
         </div>
@@ -82,10 +86,7 @@
       <% skills.each do |skill| %>
         <% plugin = skill[:plugin]; category = plugin["category"] %>
         <article data-slug="<%= h skill[:slug] %>" data-category="<%= h category %>" data-plugin="<%= h plugin["name"] %>">
-          <div class="heading">
-            <img src="./<%= h category %>.svg" alt="">
-            <h2><button title="<%= h skill[:name] %>"><%= h skill[:slug] %></button></h2>
-          </div>
+          <h2><button title="<%= h skill[:name] %>"><%= h skill[:slug] %></button></h2>
           <p><%= h skill[:description] %></p>
           <footer>
             <button class="tag"><%= icon["box"] %><%= h plugin["name"] %></button>

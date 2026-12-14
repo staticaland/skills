@@ -114,7 +114,9 @@ if (find("#next")) {
   find("#next").onclick = () => {
     const index = examples.findIndex((example) => !example.hidden);
     examples[index].hidden = true;
-    examples[(index + 1) % examples.length].hidden = false;
+    const next = (index + 1) % examples.length;
+    examples[next].hidden = false;
+    find("#next span").textContent = `${next + 1} / ${examples.length}`;
   };
 }
 
