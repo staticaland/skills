@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skills directory · Staticaland</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./catalog.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></symbol>
+    <symbol id="box" viewBox="0 0 24 24"><path d="M12 2 2 7.5v10L12 23l10-5.5v-10zM2 7.5 12 13l10-5.5M12 13v10M7 5l10 5.5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  </svg>
+  <% icon = ->(id) { %(<svg aria-hidden="true"><use href="##{id}"/></svg>) } %>
+  <header><nav>
+    <a class="brand" href="./"><img src="./mark.svg" alt="">Staticaland</a>
+    <button id="guide"><%= icon["book"] %> How to install</button>
+    <a href="<%= h github %>"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none" aria-hidden="true"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1 1.9 2.8 1.4 3.5 1 .1-.7.4-1.2.8-1.5-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.3-3.2-.2-.3-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a12 12 0 0 1 6 0C17.4 4.7 18.4 5 18.4 5c.7 1.6.3 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.7-2.8 5.7-5.5 6 .5.4.9 1.2.9 2.4v3c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></svg> GitHub <%= icon["arrow"] %></a>
+  </nav></header>
+  <main>
+    <section class="hero">
+      <h1>Skills directory</h1>
+      <p>Explore <b><%= skills.size %> skills</b> across <b><%= plugins.size %> plugins</b> for coding agents.</p>
+    </section>
+    <div class="tools">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" aria-label="Search skills and plugins" placeholder="Search skills and plugins…">
+        <kbd>/</kbd>
+      </label>
+      <label class="plugins"><%= icon["box"] %>
+        <select aria-label="Filter by plugin">
+          <option value="">All plugins</option>
+          <% plugins.each do |p| %>
+            <option value="<%= h p["name"] %>"><%= h p["name"] %></option>
+          <% end %>
+        </select>
+      </label>
+    </div>
+    <div class="filters">
+      <div id="categories">
+        <% {"" => "All skills"}.merge(categories).each do |key, label| %>
+          <button data-category="<%= key %>" aria-pressed="<%= key.empty? %>"><%= label %> <small><%= skills.count { |s| key.empty? || s[:plugin]["category"] == key } %></small></button>
+        <% end %>
+      </div>
+      <div class="views">
+        <% %w[grid list].each do |view| %>
+          <button aria-label="<%= view.capitalize %> view" aria-pressed="<%= view == "grid" %>"><%= icon[view] %></button>
+        <% end %>
+      </div>
+    </div>
+    <% plugins.each do |p| %>
+      <section class="bundle" hidden data-plugin="<%= h p["name"] %>" data-category="<%= h p["category"] %>" data-count="<%= p["count"] %>">
+        <h2><a href="<%= h github %>/tree/main/<%= h p["source"].delete_prefix("./") %>"><%= h p["name"] %> <%= icon["arrow"] %></a></h2>
+        <p><%= h p["description"] %></p>
+        <button class="install"><%= icon["download"] %> Install plugin</button>
+      </section>
+    <% end %>
+    <div id="results">
+      <% skills.each do |skill| %>
+        <% plugin = skill[:plugin]; category = plugin["category"] %>
+        <article data-category="<%= h category %>" data-plugin="<%= h plugin["name"] %>">
+          <div class="heading">
+            <img src="./<%= h category %>.svg" alt="">
+            <h2><button title="<%= h skill[:name] %>"><%= h skill[:slug] %></button></h2>
+          </div>
+          <p><%= h skill[:description] %></p>
+          <footer>
+            <button class="tag"><%= icon["box"] %><%= h plugin["name"] %></button>
+            <button class="install"><%= icon["download"] %> Install</button>
+          </footer>
+          <a hidden href="<%= h github %>/blob/main/<%= h skill[:path] %>">SKILL.md <%= icon["arrow"] %></a>
+        </article>
+      <% end %>
+    </div>
+    <p id="empty" hidden>No matches. <button>Clear filters</button></p>
+  </main>
+  <dialog aria-labelledby="title">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="title"></h2>
+    <p id="description"></p>
+    <div id="single">
+      <h3>Individual skill</h3>
+      <p>Run in your terminal. This skips plugin hooks.</p>
+      <div class="command"><code>npx skills add <%= h repo %> --skill <span></span></code><button aria-label="Copy skill command"><%= icon["copy"] %></button></div>
+    </div>
+    <h3>Full plugin</h3>
+    <p>In Claude Code, add the marketplace once, then install the plugin.</p>
+    <div class="command"><code>/plugin marketplace add <%= h repo %></code><button aria-label="Copy marketplace command"><%= icon["copy"] %></button></div>
+    <div class="command"><code>/plugin install <span></span>@<%= h market["name"] %></code><button aria-label="Copy plugin command"><%= icon["copy"] %></button></div>
+    <output></output>
+    <div id="source"></div>
+  </dialog>
+</body>
+</html>
