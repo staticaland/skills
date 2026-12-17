@@ -466,6 +466,16 @@ product, tool, or product category.
   that obsess over a product or category, and reports the consensus, the
   contested points, and the known flaws, with sources.
 
+#### [brew-cleanup](./plugins/brew-cleanup/README.md)
+
+Find Homebrew casks to remove from a Mac - duplicates, overlapping apps, and
+apps not opened in months - and uninstall the ones you pick.
+
+- **[brew-cleanup](./plugins/brew-cleanup/skills/brew-cleanup/SKILL.md)**
+  (skill) - Suggests casks to remove, ranked by duplicate cask names, apps
+  that do the same job, and apps not opened in a long time, then uninstalls
+  the ones you name and checks for leftovers.
+
 ## Repo layout
 
 - Each directory under `plugins/` is one marketplace entry.

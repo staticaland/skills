@@ -1,0 +1,8 @@
+{
+  "name": "brew-cleanup",
+  "version": "0.1.0",
+  "author": {
+    "name": "staticaland"
+  },
+  "description": "Find Homebrew casks to remove from a Mac - duplicates, overlapping apps, and apps not opened in months - and uninstall the ones you pick"
+}

@@ -54,6 +54,7 @@ Homebrew
 Lua
 [Mm]akefiles?
 Minisign
+Raycast
 READMEs
 runtimes?
 SDKMAN
