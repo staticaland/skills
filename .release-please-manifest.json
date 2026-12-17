@@ -12,5 +12,6 @@
   "plugins/retro": "0.2.0",
   "plugins/show-me": "0.1.0",
   "plugins/skill-authoring": "0.2.0",
-  "plugins/toolchain": "0.2.0"
+  "plugins/toolchain": "0.2.0",
+  "plugins/trim": "0.1.0"
 }
