@@ -105,6 +105,13 @@
       "description": "Turn text, notes, code, or images into Anki flashcards built on Andy Matuschak's prompt-writing principles",
       "version": "0.2.0",
       "category": "other"
+    },
+    {
+      "name": "brew-cleanup",
+      "source": "./plugins/brew-cleanup",
+      "description": "Find Homebrew casks to remove from a Mac - duplicates, overlapping apps, and apps not opened in months - and uninstall the ones you pick",
+      "version": "0.1.0",
+      "category": "other"
     }
   ]
 }
