@@ -365,6 +365,15 @@ Mikado Method, tracked in `UPGRADE-PATH.md`.
   breakage as a blocker in a Mikado graph before reverting, or executes, fixing
   one leaf blocker and committing it on a green build.
 
+#### [trim](./plugins/trim/README.md)
+
+Cut the current diff down to net less code in one pass.
+
+- **[trim](./plugins/trim/skills/trim/SKILL.md)** (skill) - Runs by hand
+  after a change: one pass through the current diff that deletes overdefensive
+  validation, narrows overgeneralised functions, inlines one-time helpers, and
+  drops low-value tests, then reports one line per cut.
+
 ### `ai`
 
 #### [skill-authoring](./plugins/skill-authoring/README.md)

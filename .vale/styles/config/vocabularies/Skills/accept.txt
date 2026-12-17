@@ -85,6 +85,7 @@ hostnames
 lookups
 pretrained
 pretraining
+[Ii]nlines?
 [Pp]seudocode
 [Rr]ebases?
 validator
