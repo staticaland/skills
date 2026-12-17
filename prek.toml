@@ -51,7 +51,7 @@ mise install --locked
     name = "prettier",
     entry = "mise exec -- prettier --check",
     language = "system",
-    files = '\.(json|md|ya?ml)$'
+    files = '\.(json|md|ya?ml)$|^site/.*\.(js|css)$'
   },
   {
     id = "rumdl",
@@ -77,6 +77,14 @@ mise install --locked
     entry = "mise exec -- ruff format --check --force-exclude",
     language = "system",
     files = '\.py$'
+  },
+  {
+    id = "pull-requests-tests",
+    name = "pull-requests hook tests",
+    entry = "python3 -m unittest discover -s plugins/pull-requests/tests",
+    language = "system",
+    pass_filenames = false,
+    files = '^plugins/pull-requests/(hooks|tests)/'
   },
   {
     id = "shellcheck",
@@ -112,6 +120,14 @@ mise install --locked
     entry = "python3 scripts/check-structure.py",
     language = "system",
     pass_filenames = false
+  },
+  {
+    id = "build-site",
+    name = "build skills directory",
+    entry = "mise run build-site",
+    language = "system",
+    pass_filenames = false,
+    files = '^(site/|mise\.toml$|plugins/|\.claude-plugin/)'
   },
   {
     id = "actionlint",
