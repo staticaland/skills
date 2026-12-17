@@ -1,0 +1,8 @@
+{
+  "name": "in-your-own-words",
+  "version": "0.1.0",
+  "author": {
+    "name": "staticaland"
+  },
+  "description": "Restate in your own words what the agent thinks the user's goals are and what problem they are solving, before it starts work"
+}
