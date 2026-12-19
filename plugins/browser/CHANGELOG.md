@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/staticaland/skills/compare/browser-v0.2.0...browser-v0.2.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **slack:** describe lists instead of tables in the plugin description ([2534457](https://github.com/staticaland/skills/commit/2534457ae3cb85ff6daf2a70098af1c9d44e3299))
+
 ## [0.2.0](https://github.com/staticaland/skills/compare/browser-v0.1.0...browser-v0.2.0) (2026-08-25)
 
 

@@ -75,7 +75,7 @@
       "name": "dependencies",
       "source": "./plugins/dependencies",
       "description": "Harden how dependencies arrive with cooldowns, Renovate, frozen installs, and denied install scripts, and adopt barely used ones into the repo",
-      "version": "0.9.0",
+      "version": "0.9.1",
       "category": "dev"
     },
     {
@@ -117,7 +117,7 @@
       "name": "browser",
       "source": "./plugins/browser",
       "description": "Drive Chrome, web apps, and Electron apps from the command line with the agent-browser CLI",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "category": "dev"
     },
     {
@@ -180,7 +180,7 @@
       "name": "herdr",
       "source": "./plugins/herdr",
       "description": "Control Herdr, a terminal multiplexer for coding agents, to inspect and drive its panes, tabs, workspaces, and the agents running in them",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "category": "ai"
     },
     {
