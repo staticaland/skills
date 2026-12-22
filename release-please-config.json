@@ -596,6 +596,7 @@
     },
     "plugins/presenterm-walkthrough": {
       "component": "presenterm-walkthrough",
+      "initial-version": "0.1.0",
       "extra-files": [
         {
           "type": "json",
