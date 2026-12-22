@@ -365,6 +365,16 @@ Mikado Method, tracked in `UPGRADE-PATH.md`.
   breakage as a blocker in a Mikado graph before reverting, or executes, fixing
   one leaf blocker and committing it on a green build.
 
+#### [presenterm-walkthrough](./plugins/presenterm-walkthrough/README.md)
+
+Give talk-style code walkthroughs as presenterm terminal slides, with code
+highlighted step by step and a deck another agent can advance.
+
+- **[presenterm-walkthrough](./plugins/presenterm-walkthrough/skills/presenterm-walkthrough/SKILL.md)**
+  (skill) - Writes a presenterm deck that walks through code one highlighted
+  line range at a time, with pauses and speaker notes, then runs it in a Rex
+  tab and advances it with `rex send-key`.
+
 ### `ai`
 
 #### [skill-authoring](./plugins/skill-authoring/README.md)

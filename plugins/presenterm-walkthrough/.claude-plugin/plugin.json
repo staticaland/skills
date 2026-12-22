@@ -1,0 +1,8 @@
+{
+  "name": "presenterm-walkthrough",
+  "version": "0.1.0",
+  "author": {
+    "name": "staticaland"
+  },
+  "description": "Give talk-style code walkthroughs as presenterm terminal slides, with code highlighted step by step and a deck another agent can advance"
+}
