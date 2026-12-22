@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "code-tour",
+  "version": "0.1.0",
+  "author": {
+    "name": "staticaland"
+  },
+  "description": "Give guided code walkthroughs in Neovim from CodeTour files, with a small Lua player that highlights each step and shows its note in a floating card"
+}
