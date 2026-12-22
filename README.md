@@ -365,6 +365,16 @@ Mikado Method, tracked in `UPGRADE-PATH.md`.
   breakage as a blocker in a Mikado graph before reverting, or executes, fixing
   one leaf blocker and committing it on a green build.
 
+#### [code-tour](./plugins/code-tour/README.md)
+
+Give guided code walkthroughs in Neovim from CodeTour files, with a small Lua
+player that highlights each step and shows its note in a floating card.
+
+- **[code-tour](./plugins/code-tour/skills/code-tour/SKILL.md)** (skill) -
+  Writes a `.tours/*.tour` file and plays it in Neovim with the bundled Lua
+  player, one highlighted step and note card at a time, driven from a Rex tab
+  with `rex send-key`.
+
 ### `ai`
 
 #### [skill-authoring](./plugins/skill-authoring/README.md)
