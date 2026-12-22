@@ -19,8 +19,8 @@ working on its own task.
 - **[control-room](./skills/control-room/SKILL.md)** (skill) - Sends the
   control room one line with the task, the target repo, and the ID of the block
   that asked, so the control room can read the thread for context and start the
-  work. Requires the `rex` CLI and a Rex session labelled `Control room`
-  with an agent in its one pane.
+  work. Requires the `rex` CLI, `jq`, and a Rex session labelled
+  `Control room` with an agent in its tab labelled `Control room`.
 
 ## License
 

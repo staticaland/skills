@@ -12,11 +12,14 @@ starts the work on its own branch with a fresh agent, so this session's branch a
 Run it as one tool call, so the hand-off costs this session one short turn:
 
 ```sh
-block=$(rex block ls -s 'Control room' -q --short=false) &&
+block=$(rex session inspect 'Control room' --json |
+  jq -r '.windows[] | select(.label=="Control room") | .focused_block_id // empty') &&
+  [ "$(printf '%s\n' "$block" | grep -c .)" -eq 1 ] &&
   rex send -s "$block" -b "$block" 'Side task from <REX_BLOCK> in <repo path>: <the task>' &&
   rex send-key -s "$block" -b "$block" enter
 ```
 
+The session has a pane for each tab, so the lookup takes the focused pane of the tab labelled `Control room`.
 Rex looks for a block in the caller's own session unless `-s` names another one. A full block ID also names the
 session that holds it, so pass it as both.
 
@@ -26,6 +29,7 @@ session that holds it, so pass it as both.
 - `<the task>` says what to change, in one to three sentences on one line. Add what a reader skimming this thread
   would miss, such as "open a PR" when the user asked for one.
 
-If the lookup prints anything but one block ID, or a command fails, show the user the message and say the control
-room did not get it. Otherwise tell the user in one line that the side task went to the control room, then go back
-to this session's own task.
+If the lookup doesn't give exactly one block, stop before sending: show the user the message and say the control
+room did not get it because the `Control room` tab was not found exactly once. Do the same if a command fails.
+Otherwise tell the user in one line that the side task went to the control room, then go back to this session's
+own task.
