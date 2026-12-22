@@ -149,6 +149,13 @@
       "category": "dev"
     },
     {
+      "name": "presenterm-walkthrough",
+      "source": "./plugins/presenterm-walkthrough",
+      "description": "Give talk-style code walkthroughs as presenterm terminal slides, with code highlighted step by step and a deck another agent can advance",
+      "version": "0.1.0",
+      "category": "dev"
+    },
+    {
       "name": "skill-authoring",
       "source": "./plugins/skill-authoring",
       "description": "Write documents for agents, analyze a skill, prune the prose that does not change behavior, split broad references into focused files, and keep skills lean as they change",
