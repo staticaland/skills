@@ -25,7 +25,7 @@
   "plugins/conventional-comments": "0.1.0",
   "plugins/slack": "0.1.0",
   "plugins/power-prompts": "0.1.0",
-  "plugins/control-room": "0.1.1",
+  "plugins/control-room": "0.1.2",
   "plugins/in-your-own-words": "0.1.0",
   "plugins/brew-cleanup": "0.1.0"
 }

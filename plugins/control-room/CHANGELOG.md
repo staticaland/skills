@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/staticaland/skills/compare/control-room-v0.1.1...control-room-v0.1.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* **control-room:** find the pane of the Control room tab ([#292](https://github.com/staticaland/skills/issues/292)) ([5e84d18](https://github.com/staticaland/skills/commit/5e84d18cef1e6005da09d4b476a42920690e9fb2))
+
 ## [0.1.1](https://github.com/staticaland/skills/compare/control-room-v0.1.0...control-room-v0.1.1) (2026-12-09)
 
 
